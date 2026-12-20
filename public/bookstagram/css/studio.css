@@ -456,3 +456,8 @@ dialog:has(.clip-dlg) { width: min(720px, calc(100% - 24px)); }
 
 /* to film = orange */
 .s-filming { background: #F4A259; }
+
+/* post-check: analytics screenshots */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.shot { margin: 0; display: grid; gap: 6px; justify-items: start; }
+.shot img { width: 100%; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }

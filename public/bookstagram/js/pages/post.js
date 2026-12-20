@@ -1,4 +1,4 @@
-import { store, esc, todayKey, fmt, parseDay, statusPill, saveCalendar, toast, openDialog, closeDialog, isStatic } from '../app.js';
+import { store, esc, todayKey, fmt, parseDay, statusPill, saveCalendar, toast, openDialog, closeDialog, isStatic, fileUrl } from '../app.js';
 import { STEPS, STEP, ensurePipeline, doneCount, approve, reopen } from '../pipeline.js';
 
 const selected = {}; // postId -> step id being viewed
@@ -53,6 +53,14 @@ function fieldHTML(def, step, f) {
       return `<div class="field" data-choice><span class="lbl">${esc(f.label)}</span>${opts.length ? `<div class="choices">${opts.map((o, i) =>
         `<label class="choice ${o === v ? 'on' : ''}"><input type="radio" name="${id}" data-key="${esc(f.key)}" value="${esc(o)}" ${o === v ? 'checked' : ''}> <span>${esc(o)}</span></label>`).join('')}</div>`
         : '<p class="small muted" style="margin:0">add hook ideas above, then pick one here</p>'}</div>`;
+    }
+    case 'shots': {
+      if (isStatic()) return ''; // screenshots stay on this computer, never in the public copy
+      const shots = Array.isArray(step.data.shots) ? step.data.shots : [];
+      return `<div class="field"><span class="lbl">${esc(f.label)}</span>
+        <div class="shots">${shots.map((path, i) => `<figure class="shot"><a href="${fileUrl(path)}" target="_blank" rel="noopener"><img src="${fileUrl(path)}" alt="analytics screenshot ${i + 1}"></a><button type="button" class="btn ghost" data-act="shot-del" data-i="${i}">remove</button></figure>`).join('')}</div>
+        <label class="btn lilac" style="justify-self:start;cursor:pointer">+ add screenshot<input type="file" accept="image/png,image/jpeg,image/webp" data-shot-input hidden multiple></label>
+        <p class="small muted" style="margin:0">saved to Studio/analytics on this computer only; the public copy never includes them</p></div>`;
     }
     case 'reviewlink': {
       const wd = isStatic() ? '' : post.workDir || step.data.workDir;
@@ -194,6 +202,26 @@ export function mount(root) {
     }
   });
 
+  root.addEventListener('change', async e => {
+    if (!e.target.matches('[data-shot-input]')) return;
+    const files = [...e.target.files];
+    const step = pl.steps[sel()];
+    step.data.shots ||= [];
+    let failed = 0;
+    for (const file of files) {
+      try {
+        const r = await fetch(`/api/upload-image?post=${encodeURIComponent(post.id)}&name=${encodeURIComponent(file.name)}`,
+          { method: 'POST', body: file, headers: { 'Content-Type': file.type || 'application/octet-stream' } });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || 'upload failed');
+        step.data.shots.push(j.file);
+      } catch (err) { failed++; toast(err.message); }
+    }
+    await saveCalendar();
+    if (files.length > failed) toast(`${files.length - failed} screenshot${files.length - failed > 1 ? 's' : ''} added`);
+    rerender();
+  });
+
   root.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const def = STEP[sel()];
@@ -219,6 +247,11 @@ export function mount(root) {
       case 'copy': {
         const ok = await copy(askMessage(def, step.ask?.note));
         toast(ok ? 'copied' : 'could not copy'); break;
+      }
+      case 'shot-del': {
+        const i = Number(b.dataset.i);
+        step.data.shots.splice(i, 1);
+        await saveCalendar(); rerender(); break;
       }
       case 'cancel-ask':
         delete step.ask; await saveCalendar(); rerender(); break;
