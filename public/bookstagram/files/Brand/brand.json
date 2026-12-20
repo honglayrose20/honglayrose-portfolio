@@ -1,0 +1,48 @@
+{
+  "name": "Cozy Creator Studio",
+  "source": "Distilled from 5 reference Reels in References/ (4x @thecreative.social, 1x @solocontent.studio), 2026-11-18",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "colors": {
+    "lilac":       { "hex": "#F6D1F9", "use": "Second line of hook titles, handwritten emphasis, highlighted word" },
+    "butter":      { "hex": "#F3EDAB", "use": "Stars, doodles, sticky-note callouts" },
+    "stickyNote":  { "hex": "#FCFBCC", "use": "Sticky-note callout fill (with ink text)" },
+    "white":       { "hex": "#FFFFFF", "use": "Captions, first line of hook titles, section headers" },
+    "ink":         { "hex": "#0B0604", "use": "Text on sticky notes and paper backgrounds" },
+    "corduroy":    { "hex": "#3A2219", "use": "B-roll collage background (with butter stars)" },
+    "corduroyDeep":{ "hex": "#1F0A04", "use": "Corduroy shadows / dark section cards" },
+    "lampBeige":   { "hex": "#DBCCBA", "use": "Paper, room highlights, lined-paper cards" },
+    "warmTaupe":   { "hex": "#977E6A", "use": "Mid-tone of the lamp-lit room; grade target" },
+    "accentRed":   { "hex": "#B6442E", "use": "Optional: strike-throughs and 'STAND OUT' style tags (from @solocontent.studio)" }
+  },
+  "fonts": {
+    "hookTitle":   { "look": "Heavy grotesk, ALL CAPS, tight tracking", "free": "Inter Tight 800", "size": 96, "case": "upper", "twoTone": ["white", "lilac"] },
+    "handwritten": { "look": "Monoline marker handwriting, lowercase, wide spacing", "free": "Gaegu 700", "size": 64 },
+    "sectionHead": { "look": "Narrow hand-lettered caps, numbered '#1.'", "free": "Gaegu 700 uppercase", "size": 60 },
+    "caption":     { "look": "Clean sans, lowercase, no stroke, soft shadow", "free": "Inter 500", "size": 46 },
+    "editorial":   { "look": "High-contrast serif w/ italic swap on one word", "free": "Instrument Serif", "size": 72 },
+    "mono":        { "look": "Typewriter tag on paper label", "free": "Courier Prime 700", "size": 40 }
+  },
+  "captions": {
+    "wordsPerChunk": [1, 3],
+    "case": "as spoken, mostly lowercase",
+    "position": { "x": "center", "yPercent": 72, "safeZone": "stay above 80% to avoid Reels UI" },
+    "style": "white, no box, no outline, drop-shadow 0 2px 8px rgba(0,0,0,.45)",
+    "highlight": "none on most; handwriting variant used in 1/5 videos",
+    "timing": "word-synced from whisper.cpp, chunk changes every ~0.6–0.9 s"
+  },
+  "pacing": {
+    "length": "40–65 s (one outlier at 29 s)",
+    "speechWPM": [175, 214],
+    "aRoll": "one continuous seated take, mic in hand, lamp-lit room; no visible cuts",
+    "visualChangeEverySec": [2, 3],
+    "hookOnScreenSec": [0, 2.5],
+    "structure": [
+      "0–2.5 s: hook title + promise collage, speaking from frame 1",
+      "2.5–8 s: restate the problem, B-roll on corduroy w/ stars",
+      "Body: numbered sections ('#1. FIND YOUR BRANDS'), screen recordings / carousel slides floating over A-roll",
+      "~75%: a 'save this!!' / screenshot-this list frame",
+      "Last 5–8 s: sticky-note or heart-frame CTA + 'comment KEYWORD' in caption"
+    ]
+  },
+  "cta": { "pattern": "comment ONE-WORD keyword → free resource in DMs", "examples": ["EDIT", "BP", "FONTS", "WAITLIST"] }
+}

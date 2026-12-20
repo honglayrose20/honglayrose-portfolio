@@ -1,0 +1,39 @@
+{
+  "static": true,
+  "published": "2026-12-20",
+  "files": {
+    "Raw Footage/books/acotar_characters": [
+      "amarantha.png",
+      "amren.png",
+      "amren_true_form.png",
+      "autumn_court.png",
+      "beron.png",
+      "dawn_court.png",
+      "day_court.png",
+      "elain.png",
+      "feyre.png",
+      "helion.png",
+      "kallias.png",
+      "lucien.png",
+      "nesta.png",
+      "night_court.png",
+      "rhysand.png",
+      "spring_court.png",
+      "summer_court.png",
+      "tamlin.png",
+      "tarquin.png",
+      "thesan.png",
+      "winter_court.png"
+    ],
+    "Raw Footage/books": [
+      "acotar.jpg",
+      "cheese.jpg",
+      "little-prince.jpg",
+      "love_hypothesis.jpg",
+      "love_theoretically.jpg",
+      "narnia.jpg",
+      "olafs_frozen_adventure.webp",
+      "powerless.jpg"
+    ]
+  }
+}
