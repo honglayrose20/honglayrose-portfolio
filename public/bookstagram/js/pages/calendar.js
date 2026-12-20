@@ -3,6 +3,7 @@ import {
   STATUSES, FORMATS, statusPill, openDialog, closeDialog, saveCalendar, toast, rerender,
   isStatic,
 } from '../app.js';
+import { STEP } from '../pipeline.js';
 
 // view state survives re-renders while the page is open
 const view = { mode: 'week', anchor: null, book: 'all' };
@@ -33,9 +34,64 @@ function rangeLabel(days) {
   return `${fmt(a, { month: 'long', day: 'numeric' })} – ${sameMonth ? parseDay(b).getDate() : fmt(b, { month: 'long', day: 'numeric' })}, ${b.slice(0, 4)}`;
 }
 
+// "what to post next": upcoming posts first, then unscheduled ones, and old "ready" Reels flagged
+function nextUp() {
+  const today = todayKey();
+  const open = posts().filter(p => p.status !== 'posted');
+  const upcoming = open.filter(p => p.date && p.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const stale = open.filter(p => p.status === 'ready' && p.date && p.date < today).sort((a, b) => a.date.localeCompare(b.date));
+  const unscheduled = open.filter(p => !p.date && p.status !== 'idea');
+  const ideas = open.filter(p => p.status === 'idea');
+  return { next: upcoming[0] || unscheduled[0] || null, queue: [...upcoming.slice(1), ...unscheduled.slice(upcoming.length ? 0 : 1)].slice(0, 4), stale, ideas: ideas.length };
+}
+
+function nextPanel() {
+  const { next, queue, stale, ideas } = nextUp();
+  const nextLine = p => {
+    const step = p.pipeline ? STEPS_LABEL(p) : '';
+    return `${p.date ? fmt(p.date, { weekday: 'short', month: 'short', day: 'numeric' }) : 'no date yet'}${step ? ' · next step: ' + step : ''}`;
+  };
+  const hero = next
+    ? `<a class="card next-hero" href="#post/${encodeURIComponent(next.id)}">
+        ${next.thumb ? `<img src="${esc(next.thumb)}" alt="" onerror="this.remove()">` : ''}
+        <span class="nh-body">
+          <span class="kicker" style="margin:0">post this next</span>
+          <span class="h2" style="margin:6px 0 4px">${esc(next.title)}</span>
+          <span class="small muted">${esc(nextLine(next))}</span>
+          ${next.hook ? `<span class="quote small" style="margin-top:10px"><span class="hl">${esc(next.hook)}</span></span>` : ''}
+          <span class="btn primary" style="margin-top:14px;justify-self:start">open this post →</span>
+        </span>
+      </a>`
+    : `<div class="card next-hero"><span class="nh-body"><span class="kicker" style="margin:0">post this next</span><span class="h2">nothing scheduled</span><span class="small muted">nothing is dated after today. Drag a post onto a day in the calendar below, or start one.</span><a class="btn primary" style="margin-top:14px;justify-self:start" href="#production">start a post →</a></span></div>`;
+  const list = queue.length
+    ? `<ol class="queue-list">${queue.map(p => `<li><a href="#post/${encodeURIComponent(p.id)}"><b>${esc(p.title)}</b><span class="small muted">${esc(nextLine(p))}</span></a></li>`).join('')}</ol>`
+    : '<p class="small muted" style="margin:0">no other posts queued</p>';
+  const staleBox = stale.length
+    ? `<div class="stale-box">
+        <p class="kicker" style="margin:0 0 6px">dated before today and still marked ready</p>
+        <p class="small" style="margin:0 0 10px">If these are already up, mark them posted so they leave this list.</p>
+        <ul>${stale.slice(0, 6).map(p => `<li><span>${esc(p.title)} <span class="small muted">${esc(fmt(p.date, { month: 'short', day: 'numeric' }))}</span></span> <button class="linkish" data-posted="${esc(p.id)}">mark posted</button></li>`).join('')}</ul>
+        ${stale.length > 6 ? `<p class="small muted" style="margin:6px 0 0">and ${stale.length - 6} more</p>` : ''}
+      </div>` : '';
+  return `
+  <section class="band butter">
+    <div class="next-grid">
+      ${hero}
+      <div class="card pad next-side">
+        <p class="kicker" style="margin:0 0 8px">coming up next</p>
+        ${list}
+        ${ideas ? `<p class="small muted" style="margin:12px 0 0">${ideas} idea${ideas === 1 ? '' : 's'} waiting to be planned</p>` : ''}
+        ${staleBox}
+      </div>
+    </div>
+  </section>`;
+}
+
+const STEPS_LABEL = p => (p.pipeline?.current ? STEP[p.pipeline.current]?.label : '') || '';
+
 function postCard(p) {
   const img = p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.add('noimg')">` : '';
-  return `<button class="post ${p.thumb ? '' : 'noimg'}" draggable="true" data-id="${esc(p.id)}" title="${esc(p.title)}">
+  return `<button class="post ${p.thumb ? '' : 'noimg'}" draggable="true" data-id="${esc(p.id)}" data-status="${esc(p.status)}" title="${esc(p.title)}">
     ${img}<span class="st">${statusPill(p.status)}</span><span class="t">${esc(p.title)}</span>
   </button>`;
 }
@@ -63,6 +119,7 @@ export function render() {
     </div>
   </section>
 
+  ${nextPanel()}
   <section class="band lilac">
     <div class="card cal-shell">
       <span class="tape"></span>
@@ -78,11 +135,6 @@ export function render() {
           <button class="chip" data-mode="month" aria-pressed="${view.mode === 'month'}">monthly calendar</button>
         </div>
       </div>
-      <div class="cal-filters" role="group" aria-label="Filter by book">
-        <button class="chip" data-book="all" aria-pressed="${view.book === 'all'}">all reels <span class="count">${posts().length}</span></button>
-        ${Object.entries(books).sort((a, b) => b[1] - a[1]).map(([b, n]) =>
-          `<button class="chip" data-book="${esc(b)}" aria-pressed="${view.book === b}">${esc(b === 'other' ? 'other topics' : b)} <span class="count">${n}</span></button>`).join('')}
-      </div>
       <div class="cal-grid ${view.mode}">
         ${days.slice(0, 7).map(k => `<div class="cal-dow">${fmt(k, { weekday: 'short' })}</div>`).join('')}
         ${days.map(k => {
@@ -95,7 +147,7 @@ export function render() {
           </div>`;
         }).join('')}
       </div>
-      <div class="legend"><span class="muted">status:</span>${Object.keys(STATUSES).map(statusPill).join('')}
+      <div class="legend"><span class="muted">status:</span>${Object.keys(STATUSES).map(s => `<span class="lg">${statusPill(s)} <b>${posts().filter(p => p.status === s).length}</b></span>`).join('')}
         <span class="muted" style="margin-left:auto">drag a reel to another day to reschedule</span></div>
       ${unscheduled.length ? `<div style="margin-top:18px"><p class="kicker">no date yet</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">${unscheduled.map(postCard).join('')}</div></div>` : ''}
@@ -167,10 +219,15 @@ function shift(dir) {
 }
 
 export function mount(root) {
-  root.addEventListener('click', e => {
+  root.addEventListener('click', async e => {
     const t = e.target.closest('button');
     if (!t) return;
-    const { act, mode, book, add, id } = t.dataset;
+    const { act, mode, book, add, id, posted } = t.dataset;
+    if (posted) {
+      const p = posts().find(x => x.id === posted);
+      if (p) { p.status = 'posted'; await saveCalendar(); toast(`${p.title}: marked posted`); rerender(); }
+      return;
+    }
     if (act === 'prev') shift(-1);
     else if (act === 'next') shift(1);
     else if (act === 'today') { view.anchor = todayKey(); rerender(); }

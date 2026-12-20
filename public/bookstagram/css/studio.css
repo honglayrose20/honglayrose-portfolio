@@ -225,7 +225,7 @@ main { outline: none; }
 .status { font: 700 10px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; padding: 3px 6px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); display: inline-block; }
 .s-idea { background: var(--sticky); }
 .s-planned { background: var(--lilac); }
-.s-filming { background: var(--butter); }
+.s-filming { background: #F4A259; }
 .s-editing { background: var(--beige); }
 .s-ready { background: #fff; }
 .s-posted { background: var(--cord); color: var(--cream); border-color: var(--cream); }
@@ -417,3 +417,42 @@ dialog:has(.clip-dlg) { width: min(720px, calc(100% - 24px)); }
   .step-card [for="f-note"], .step-card [data-note], .legend .muted:last-child) { display: none !important; }
 .readonly :is(.step-card, dialog) :is(input, textarea, select, .check, .choice) { pointer-events: none; }
 .readonly .reading-btn { pointer-events: none; box-shadow: none; }
+
+/* ---------- post next panel (calendar) ---------- */
+.next-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.next-hero { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 18px; text-decoration: none; color: var(--ink); }
+.next-hero:hover { transform: translateY(-1px); box-shadow: 0 6px 0 var(--ink); }
+.next-hero img { width: 150px; aspect-ratio: 9/16; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px; }
+.nh-body { display: flex; flex-direction: column; min-width: 0; }
+.nh-body .h2 { font-size: 28px; line-height: 1.05; }
+.queue-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.queue-list a { display: grid; gap: 2px; text-decoration: none; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; background: var(--cream); }
+.queue-list a:hover { background: var(--lilac-wash); }
+.queue-list b { font: 700 14px var(--display); }
+.next-side { display: flex; flex-direction: column; }
+.stale-box { margin-top: auto; padding-top: 16px; border-top: 2px dashed var(--ink); }
+.stale-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stale-box li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 13.5px; }
+@media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } .next-hero { grid-template-columns: 110px minmax(0,1fr); } .next-hero img { width: 110px; } }
+
+/* ---------- status colours (calendar blocks + legend) ---------- */
+.post { --sc: var(--ink); }
+.post[data-status="idea"]     { --sc: #FCFBCC; }
+.post[data-status="planned"]  { --sc: #F6D1F9; }
+.post[data-status="filming"]  { --sc: #F4A259; }
+.post[data-status="editing"]  { --sc: #DBCCBA; }
+.post[data-status="ready"]    { --sc: #BFDDB0; }
+.post[data-status="posted"]   { --sc: #977E6A; }
+.post { border: 3px solid var(--sc); }
+.post::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--sc); z-index: 2; }
+.post .st { top: 12px; }
+/* month view: tint the whole block so the colour reads at a glance */
+.month .post { background: color-mix(in srgb, var(--sc) 42%, var(--cream)); border-width: 2px; }
+.month .post::before { width: 6px; height: auto; top: 0; bottom: 0; right: auto; }
+.s-ready { background: #BFDDB0; }
+.s-posted { background: #977E6A; color: var(--ink); border-color: var(--ink); }
+.legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.legend .lg b { font-size: 12px; background: var(--cream); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; }
+
+/* to film = orange */
+.s-filming { background: #F4A259; }

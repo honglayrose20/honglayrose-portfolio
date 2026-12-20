@@ -43,6 +43,7 @@ export function render() {
         <div class="card stat butter"><strong>${ready}</strong><span>edited and ready to post</span></div>
         <div class="card stat butter"><strong>${upcoming}</strong><span>ideas and reels in progress</span></div>
         <div class="card stat"><strong>${since}${since === '—' ? '' : '<small style="font-size:18px"> d</small>'}</strong><span>since your last reel</span></div>
+        <div class="card stat butter" style="grid-column:span 2"><strong>${studio.booksRead2026 ?? 0}</strong><span>books read in 2026 · plan reels around them before the year ends</span></div>
       </div>
     </div>
   </section>
