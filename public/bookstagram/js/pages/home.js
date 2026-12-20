@@ -13,6 +13,26 @@ const tools = [
   ['#team', 'your', 'team', 'Planner, copywriter and editor agents.', false],
 ];
 
+// ---------- analytics: 3 boards (full page at #analytics) ----------
+const k = n => n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : n.toLocaleString('en-US');
+
+function analyticsHTML() {
+  const a = store.analytics;
+  if (!a?.summary) return '';
+  const s = a.summary;
+  const period = `${fmt(a.period.from, { month: 'short', day: 'numeric' })} – ${fmt(a.period.to, { month: 'short', day: 'numeric' })}`;
+  return `
+  <section class="band paper">
+    <div class="sec-title"><h2 class="h2">instagram <span class="accent">analytics</span></h2><a class="btn" href="#analytics">see full analytics →</a></div>
+    <p class="small muted" style="margin:0 0 16px">${esc(a.period.label)} · ${esc(period)}</p>
+    <div class="an-boards">
+      <a class="card stat an-board" href="#analytics"><span>views</span><strong>${k(s.views)}</strong><em class="up">+${s.viewsChange}% vs. last period</em></a>
+      <a class="card stat butter an-board" href="#analytics"><span>followers</span><strong>${s.followers.toLocaleString('en-US')}</strong><em class="up">+${s.followersChange}% vs. last period</em></a>
+      <a class="card stat an-board" href="#analytics"><span>net followers</span><strong>+${s.netFollowers.toLocaleString('en-US')}</strong><em>${s.follows.toLocaleString('en-US')} follows · ${s.unfollows} unfollows</em></a>
+    </div>
+  </section>`;
+}
+
 export function render() {
   const today = todayKey();
   const { studio } = store;
@@ -60,6 +80,8 @@ export function render() {
       }).join('')}
     </div>
   </section>
+
+  ${analyticsHTML()}
 
   <section class="band butter">
     <h2 class="h2">most used <span class="accent">tools</span></h2>

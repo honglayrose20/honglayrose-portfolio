@@ -6,8 +6,9 @@ import * as soon from './pages/soon.js';
 import * as production from './pages/production.js';
 import * as post from './pages/post.js';
 import * as broll from './pages/broll.js';
+import * as analytics from './pages/analytics.js';
 
-const pages = { home, calendar, brand, production, post, broll };
+const pages = { home, calendar, brand, production, post, broll, analytics };
 const soonPages = {
   hooks: ['hooks', 'vault', 'Viral bookstagram and booktok hooks, saved as fill-in-the-blank templates and grouped by type.'],
   trends: ['weekly', 'trends', 'A fresh trend report every week, with your bookish version of each trend.'],
@@ -116,6 +117,7 @@ async function boot() {
     getJSON('data/broll.json', { folders: [], clips: [] }),
   ]);
   store.calendar.posts ??= [];
+  store.analytics = isStatic() ? null : await getJSON('data/analytics.json', null); // private: never published
   addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
   route();
 }
