@@ -1,4 +1,6 @@
+https://corner.honglayrose.com/*  /corner/index.html  200!
 https://bookstagram.honglayrose.com/bookstagram/*  /bookstagram/:splat  200!
 https://bookstagram.honglayrose.com/*  /bookstagram/:splat  200!
 /bookstagram  /bookstagram/index.html  200
-/* /index.html 200
+/corner  /corner/index.html  200
+/*  /index.html  200
