@@ -117,7 +117,8 @@ async function boot() {
     getJSON('data/broll.json', { folders: [], clips: [] }),
   ]);
   store.calendar.posts ??= [];
-  store.analytics = isStatic() ? null : await getJSON('data/analytics.json', null); // private: never published
+  // analytics: local studio always; the web copy only when it was built --private (behind the password gate)
+  store.analytics = (!isStatic() || store.site?.private) ? await getJSON('data/analytics.json', null) : null;
   addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
   route();
 }

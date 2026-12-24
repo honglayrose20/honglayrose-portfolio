@@ -86,7 +86,7 @@ function adsHTML(ads) {
 
 export function render() {
   const a = store.analytics;
-  if (isStatic() || !a?.summary) {
+  if (!a?.summary) {
     return `<section class="band paper soon-page"><h1 class="display">analytics <span class="accent">stay private</span>.</h1>
       <p class="muted">Your Instagram numbers are only in the studio on Rose's computer.</p></section>`;
   }
@@ -170,7 +170,8 @@ export async function mount(root) {
   const box = root.querySelector('[data-shots]');
   if (!box) return;
   const dir = store.analytics?.screenshots;
-  const r = dir ? await fetch('/api/files?dir=' + encodeURIComponent(dir)).then(x => x.json()).catch(() => null) : null;
+  const r = !dir ? null : isStatic() ? { files: store.site?.files?.[dir] || [] }
+    : await fetch('/api/files?dir=' + encodeURIComponent(dir)).then(x => x.json()).catch(() => null);
   const files = (r?.files || []).filter(n => /\.(png|jpe?g|webp)$/i.test(n)).sort().map(n => `${dir}/${n}`);
   box.innerHTML = files.length
     ? files.map(p => `<figure class="shot"><a href="${fileUrl(p)}" target="_blank" rel="noopener"><img src="${fileUrl(p)}" alt="Instagram analytics screenshot" loading="lazy"></a></figure>`).join('')

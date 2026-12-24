@@ -89,6 +89,13 @@ function fieldHTML(def, step, f) {
   return '';
 }
 
+// big "done from my end" buttons, always visible at the top of a post (stored in steps.edit.data.done)
+function doneButtons(pl) {
+  const dn = pl.steps.edit?.data?.done || {};
+  return `<div class="done-row"><span class="small muted">done from my end:</span>${[['filming done', 'filming'], ['edit done', 'edit']].map(([k, l]) =>
+    `<button type="button" class="btn done-btn ${dn[k] ? 'on' : ''}" data-act="toggle-done" data-item="${k}" aria-pressed="${!!dn[k]}">${dn[k] ? '✓ ' : ''}${l} done</button>`).join('')}</div>`;
+}
+
 // ---------- page ----------
 export function render(id) {
   post = find(id);
@@ -117,6 +124,7 @@ export function render(id) {
         </div>
         ${hook ? `<p class="quote"><span class="hl">${esc(hook)}</span></p>` : `<p class="small muted" style="margin-top:14px">your hook shows here once you pick one</p>`}
         ${post.book ? `<p class="byline">${esc(post.book)}</p>` : ''}
+        ${isStatic() ? '' : doneButtons(pl)}
       </div>
       <div class="stats">
         <div class="card stat"><strong>${done}<small style="font-size:20px"> / ${STEPS.length}</small></strong><span>steps approved</span></div>
@@ -324,6 +332,14 @@ export function mount(root) {
         const i = Number(b.dataset.i);
         step.data.shots.splice(i, 1);
         await saveCalendar(); rerender(); break;
+      }
+      case 'toggle-done': {
+        const ed = pl.steps.edit;
+        ed.data.done = { ...(ed.data.done || {}) };
+        ed.data.done[b.dataset.item] = !ed.data.done[b.dataset.item];
+        await saveCalendar();
+        toast(ed.data.done[b.dataset.item] ? `${b.dataset.item} ✓` : `${b.dataset.item} unticked`);
+        rerender(); break;
       }
       case 'cancel-ask':
         delete step.ask; await saveCalendar(); rerender(); break;

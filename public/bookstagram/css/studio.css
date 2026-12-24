@@ -535,3 +535,8 @@ p.legend .task { display: inline-block; width: auto; margin: 0 8px 0 0; cursor: 
 /* film / edit "done" ticks on production cards */
 .done-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .done-tags i { font-style: normal; font-size: 11px; font-weight: 600; background: #DDEFD3; border: 1.5px solid var(--ink); border-radius: 99px; padding: 1px 8px; }
+
+/* big film / edit done buttons at the top of a post */
+.done-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.done-btn { background: var(--cream); }
+.done-btn.on { background: #BFDDB0; }
