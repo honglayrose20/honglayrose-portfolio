@@ -1,4 +1,4 @@
-import { store, esc, todayKey, fmt, parseDay, statusPill, saveCalendar, toast, openDialog, closeDialog, isStatic, fileUrl } from '../app.js';
+import { canEditWeb, store, esc, todayKey, fmt, parseDay, statusPill, saveCalendar, toast, openDialog, closeDialog, isStatic, fileUrl } from '../app.js';
 import { STEPS, STEP, ensurePipeline, doneCount, approve, reopen } from '../pipeline.js';
 
 const selected = {}; // postId -> step id being viewed
@@ -124,7 +124,7 @@ export function render(id) {
         </div>
         ${hook ? `<p class="quote"><span class="hl">${esc(hook)}</span></p>` : `<p class="small muted" style="margin-top:14px">your hook shows here once you pick one</p>`}
         ${post.book ? `<p class="byline">${esc(post.book)}</p>` : ''}
-        ${isStatic() ? '' : doneButtons(pl)}
+        ${isStatic() && !canEditWeb() ? '' : doneButtons(pl)}
       </div>
       <div class="stats">
         <div class="card stat"><strong>${done}<small style="font-size:20px"> / ${STEPS.length}</small></strong><span>steps approved</span></div>

@@ -18,6 +18,8 @@ const soonPages = {
 export const store = { studio: {}, calendar: { posts: [] }, brand: {}, broll: { folders: [], clips: [] }, online: false, site: null };
 // view-only copy (published to the web): data/site.json has { static: true }
 export const isStatic = () => !!store.site?.static;
+// the password-protected web copy (built --private) can save edits online
+export const canEditWeb = () => isStatic() && !!store.site?.edit;
 /** URL for a file under the project folder, e.g. 'B-roll/clips/x.mp4'. */
 export const fileUrl = p => (isStatic() ? 'files/' : '/') + String(p).split('/').map(encodeURIComponent).join('/');
 
@@ -55,6 +57,16 @@ async function getJSON(url, fallback) {
   } catch { return fallback; }
 }
 export async function save(name) {
+  if (canEditWeb()) {
+    try {
+      const r = await fetch('/api/bookstagram/save/' + name, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ base: store.site.builtAt, data: store[name] }),
+      });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
+      return true;
+    } catch (e) { toast('Could not save online: ' + e.message); return false; }
+  }
   if (isStatic()) { toast('this is a view-only copy'); return false; }
   if (!store.online) { toast('Not saved: start the studio server first'); return false; }
   try {
@@ -91,7 +103,9 @@ export function route() {
   $$('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   // fresh <main> each time so page listeners never pile up
   const old = $('#page'); const root = old.cloneNode(false); old.replaceWith(root);
-  const banner = isStatic()
+  const banner = canEditWeb()
+    ? `<p class="banner soft">editing on the web · saved online, protected by your password · <button type="button" class="linkbtn" data-export-edits>send edits to my computer</button></p>`
+    : isStatic()
     ? `<p class="banner soft">view-only copy · last published ${esc(fmt(store.site.published, { month: 'long', day: 'numeric', year: 'numeric' }))}</p>`
     : store.online ? '' : `<p class="banner">You're viewing a read-only copy. To save changes, start the studio: double-click <code>Studio/Start Studio.command</code>, then open http://localhost:4321</p>`;
   if (pages[name]) {
@@ -109,13 +123,19 @@ export const rerender = () => { const y = scrollY; route(); scrollTo(0, y); };
 async function boot() {
   store.online = location.protocol.startsWith('http') && !!(await getJSON('/api/ping', null))?.ok;
   if (!store.online) store.site = await getJSON('data/site.json', null);
-  document.body.classList.toggle('readonly', isStatic());
+  document.body.classList.toggle('readonly', isStatic() && !canEditWeb());
   [store.studio, store.calendar, store.brand, store.broll] = await Promise.all([
     getJSON('data/studio.json', {}),
     getJSON('data/calendar.json', { posts: [] }),
     getJSON(isStatic() ? 'files/Brand/brand.json' : '../Brand/brand.json', {}),
     getJSON('data/broll.json', { folders: [], clips: [] }),
   ]);
+  if (canEditWeb()) { // edits saved on the web win, but only if they were made on this published build
+    for (const name of ['calendar', 'studio']) {
+      const w = await getJSON('/api/bookstagram/data/' + name, null);
+      if (w?.data && w.base === store.site.builtAt) store[name] = w.data;
+    }
+  }
   store.calendar.posts ??= [];
   // analytics: local studio always; the web copy only when it was built --private (behind the password gate)
   store.analytics = (!isStatic() || store.site?.private) ? await getJSON('data/analytics.json', null) : null;
@@ -123,3 +143,11 @@ async function boot() {
   route();
 }
 boot();
+
+// "send edits to my computer": downloads the web copy of the calendar so Claude can merge it into the local studio
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-export-edits]')) return;
+  const blob = new Blob([JSON.stringify({ base: store.site.builtAt, exportedAt: new Date().toISOString(), calendar: store.calendar, studio: store.studio }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bookstagram-web-edits.json'; a.click();
+  toast('saved to your Downloads folder. tell Claude "pull my web edits"');
+});

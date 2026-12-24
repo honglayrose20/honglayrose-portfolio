@@ -540,3 +540,5 @@ p.legend .task { display: inline-block; width: auto; margin: 0 8px 0 0; cursor: 
 .done-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .done-btn { background: var(--cream); }
 .done-btn.on { background: #BFDDB0; }
+
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

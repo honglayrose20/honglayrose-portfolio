@@ -10,7 +10,8 @@ export const isProtected = (url) => {
   return (
     url.hostname.toLowerCase() === PROTECTED_HOST ||
     path === "/bookstagram" ||
-    path.startsWith("/bookstagram/")
+    path.startsWith("/bookstagram/") ||
+    path.startsWith("/api/bookstagram/")
   );
 };
 
