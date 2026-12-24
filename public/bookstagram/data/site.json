@@ -1,6 +1,6 @@
 {
   "static": true,
-  "published": "2026-12-20",
+  "published": "2026-12-24",
   "files": {
     "Raw Footage/books/acotar_characters": [
       "amarantha.png",
@@ -27,11 +27,16 @@
     ],
     "Raw Footage/books": [
       "acotar.jpg",
+      "acotar_red.png",
+      "blood_over_bright_haven.webp",
       "cheese.jpg",
+      "deep_end.webp",
       "little-prince.jpg",
       "love_hypothesis.jpg",
+      "love_on_the_brain.webp",
       "love_theoretically.jpg",
       "narnia.jpg",
+      "nightingale.png",
       "olafs_frozen_adventure.webp",
       "powerless.jpg"
     ]

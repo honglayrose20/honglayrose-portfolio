@@ -3,7 +3,8 @@ import { STEPS, STEP, ensurePipeline, doneCount, approve, reopen } from '../pipe
 
 const selected = {}; // postId -> step id being viewed
 let post = null;
-let saveTimer;
+let saveTimer = null;
+let pollTimer = null; // watches for Claude's drafts while a step is waiting
 
 const find = id => store.calendar.posts.find(p => p.id === id);
 const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
@@ -15,6 +16,7 @@ function queueSave() {
   if (el) el.textContent = 'saving…';
   saveTimer = setTimeout(async () => {
     const ok = await saveCalendar();
+    saveTimer = null;
     const el2 = document.querySelector('[data-saved]');
     if (el2) el2.textContent = ok ? 'all changes saved' : 'not saved';
   }, 500);
@@ -62,6 +64,21 @@ function fieldHTML(def, step, f) {
         <label class="btn lilac" style="justify-self:start;cursor:pointer">+ add screenshot<input type="file" accept="image/png,image/jpeg,image/webp" data-shot-input hidden multiple></label>
         <p class="small muted" style="margin:0">saved to Studio/analytics on this computer only; the public copy never includes them</p></div>`;
     }
+    case 'rawvideo': {
+      if (isStatic()) return '';
+      const files = Array.isArray(step.data.raw) ? step.data.raw : (step.data.raw ? [step.data.raw] : []);
+      return `<div class="field"><span class="lbl">${esc(f.label)}</span>
+        ${files.length ? `<div class="raws">${files.map((path, i) => `<figure class="raw"><video src="${fileUrl(path)}" preload="metadata" controls playsinline></video><figcaption class="small muted">${esc(path.split('/').pop())} <button type="button" class="btn ghost" data-act="raw-del" data-i="${i}">remove</button></figcaption></figure>`).join('')}</div>` : ''}
+        <label class="btn lilac" style="justify-self:start;cursor:pointer">+ add raw video<input type="file" accept="video/mp4,video/quicktime,.mov,.mp4,.m4v" data-raw-input hidden multiple></label>
+        <p class="small muted" style="margin:0" data-raw-status>saved to your Raw Footage folder. then press “ask claude to edit this” below</p></div>`;
+    }
+    case 'thumbimg': {
+      const img = step.data.image || post.thumb;
+      return `<div class="field"><span class="lbl">${esc(f.label)}</span>
+        ${img ? `<img class="thumbprev" src="${esc(img)}" alt="reel cover" onerror="this.remove()">` : '<p class="small muted" style="margin:0">no cover yet</p>'}
+        ${isStatic() ? '' : `<label class="btn lilac" style="justify-self:start;cursor:pointer">${img ? 'replace cover' : '+ add cover image'}<input type="file" accept="image/png,image/jpeg,image/webp" data-thumb-input hidden></label>
+        <p class="small muted" style="margin:0">9:16 works best (1080 × 1920). it also shows on your calendar</p>`}</div>`;
+    }
     case 'reviewlink': {
       const wd = isStatic() ? '' : post.workDir || step.data.workDir;
       return `<div class="field"><span class="lbl">${esc(f.label)}</span>${wd
@@ -84,8 +101,7 @@ export function render(id) {
   const done = doneCount(post);
   const last = store.calendar.posts.map(p => p.date).filter(d => d && d <= today).sort().pop();
   const untilPost = post.date ? daysBetween(today, post.date) : null;
-  const hookStep = pl.steps.hook.data;
-  const hook = hookStep.chosen || post.hook;
+  const hook = post.hook || pl.steps.hook?.data?.chosen || '';
   const idx = STEPS.findIndex(s => s.id === sel);
   const blocked = STEPS.slice(0, idx).find(s => pl.steps[s.id].status !== 'approved');
 
@@ -132,7 +148,8 @@ export function render(id) {
       </div>
 
       ${step.ask ? `<div class="ask-box">
-        <b>waiting for claude</b> · asked ${esc(fmt(step.ask.on, { month: 'short', day: 'numeric' }))}${step.ask.note ? `: “${esc(step.ask.note)}”` : ''}
+        <span><b>waiting for claude</b> · asked ${esc(fmt(step.ask.on, { month: 'short', day: 'numeric' }))}${step.ask.note ? `: “${esc(step.ask.note)}”` : ''}<br>
+        <span class="small muted">paste the copied message into a Claude chat. the draft fills in here by itself, no reload needed.</span></span>
         <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="copy">copy message again</button><button class="btn ghost" data-act="cancel-ask">cancel</button></span>
       </div>` : ''}
 
@@ -143,7 +160,7 @@ export function render(id) {
 
       <div class="dlg-actions" style="margin-top:16px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn lilac" data-act="ask">✎ ask claude ${step.status === 'approved' ? 'to change this' : 'to draft this'}</button>
+          <button class="btn lilac" data-act="ask">✎ ask claude ${sel === 'edit' ? (step.status === 'approved' ? 'to re-edit this' : 'to edit this') : sel === 'thumbnail' ? 'to make this' : step.status === 'approved' ? 'to change this' : 'to draft this'}</button>
         </div>
         <div class="right">
           ${step.status === 'approved'
@@ -157,18 +174,41 @@ export function render(id) {
   </section>`;
 }
 
-const askMessage = (def, note) =>
-  `In my studio, please ${post.pipeline.steps[def.id].status === 'approved' ? 'change' : 'draft'} the "${def.label}" step for my post "${post.title}" (post id ${post.id}).${note ? ' ' + note : ''}`;
+const askMessage = (def, note) => {
+  const again = post.pipeline.steps[def.id].status === 'approved';
+  const what = def.id === 'edit' ? `${again ? 're-edit' : 'edit'} the raw video for my post "${post.title}" (post id ${post.id}) with my reel-editor skill, brand and playbook, following the script step`
+    : def.id === 'thumbnail' ? `make the thumbnail (cover) for my post "${post.title}" (post id ${post.id}) in my brand style`
+    : `${again ? 'change' : 'draft'} the "${def.label}" step for my post "${post.title}" (post id ${post.id})`;
+  return `In my studio, please ${what}.${note ? ' ' + note : ''}`;
+};
 
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
 export function mount(root) {
+  clearInterval(pollTimer);
   if (!post) return;
   const pl = post.pipeline;
   const rerender = () => { const y = scrollY; root.innerHTML = render(post.id); scrollTo(0, y); };
   const sel = () => selected[post.id];
+
+  // While a step waits for Claude, check the saved file every few seconds and pull in the draft.
+  const me = post.id;
+  pollTimer = setInterval(async () => {
+    if (location.hash !== '#post/' + me) return clearInterval(pollTimer);
+    const waiting = STEPS.filter(s => pl.steps[s.id]?.ask);
+    if (!waiting.length || saveTimer || root.contains(document.activeElement) && document.activeElement.matches('input, textarea, select')) return;
+    let fresh;
+    try { fresh = await (await fetch('data/calendar.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch { return; }
+    const fp = fresh?.posts?.find(p => p.id === me);
+    if (!fp?.pipeline) return;
+    const done = waiting.filter(s => fp.pipeline.steps[s.id] && !fp.pipeline.steps[s.id].ask);
+    if (!done.length) return;
+    done.forEach(s => { pl.steps[s.id] = fp.pipeline.steps[s.id]; if (s.id === 'hook' && fp.hook != null) post.hook = fp.hook; });
+    toast(done.map(s => s.label).join(', ') + ' drafted by claude');
+    rerender();
+  }, 4000);
 
   root.addEventListener('input', e => {
     const t = e.target;
@@ -222,6 +262,32 @@ export function mount(root) {
     rerender();
   });
 
+  root.addEventListener('change', async e => {
+    if (!e.target.matches('[data-raw-input], [data-thumb-input]')) return;
+    const isRaw = e.target.matches('[data-raw-input]');
+    const step = pl.steps[isRaw ? 'edit' : 'thumbnail'];
+    const files = [...e.target.files];
+    const status = root.querySelector('[data-raw-status]');
+    for (const file of files) {
+      try {
+        if (status && isRaw) status.textContent = `uploading ${file.name} (${Math.round(file.size / 1e6)} MB)… keep this tab open`;
+        const r = await fetch(`/api/${isRaw ? 'upload-raw' : 'upload-thumb'}?post=${encodeURIComponent(post.id)}&name=${encodeURIComponent(file.name)}`,
+          { method: 'POST', body: file, headers: { 'Content-Type': file.type || 'application/octet-stream' } });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || 'upload failed');
+        if (isRaw) {
+          step.data.raw = [...(Array.isArray(step.data.raw) ? step.data.raw : step.data.raw ? [step.data.raw] : []), j.file];
+          if (post.status !== 'posted' && ['idea', 'planned', 'filming'].includes(post.status)) post.status = 'editing';
+        } else {
+          step.data.image = j.thumb; post.thumb = j.thumb;
+        }
+        if (step.status === 'todo') step.status = 'draft';
+        toast(isRaw ? `${file.name} added` : 'cover saved');
+      } catch (err) { toast(err.message); }
+    }
+    await saveCalendar(); rerender();
+  });
+
   root.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const def = STEP[sel()];
@@ -241,12 +307,18 @@ export function mount(root) {
         step.ask = { on: todayKey(), note: (step.note || '').trim() };
         await saveCalendar();
         const ok = await copy(askMessage(def, step.ask.note));
-        toast(ok ? 'message copied: paste it into Claude' : 'saved: tell Claude to check your studio');
+        toast(ok ? 'message copied: paste it into a Claude chat, the draft will appear here' : 'saved: tell Claude "check my studio"');
         rerender(); break;
       }
       case 'copy': {
         const ok = await copy(askMessage(def, step.ask?.note));
         toast(ok ? 'copied' : 'could not copy'); break;
+      }
+      case 'raw-del': {
+        const raws = Array.isArray(step.data.raw) ? step.data.raw : [step.data.raw];
+        raws.splice(Number(b.dataset.i), 1); step.data.raw = raws;
+        toast('removed from this post (the file stays in Raw Footage)');
+        await saveCalendar(); rerender(); break;
       }
       case 'shot-del': {
         const i = Number(b.dataset.i);

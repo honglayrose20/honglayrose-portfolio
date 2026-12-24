@@ -6,16 +6,17 @@ const SHOW = 6; // cards per column before "show all"
 const expanded = new Set();
 
 function card(p) {
-  const pl = ensurePipeline(p); // older Reels get one with topic→edit already approved
+  const pl = ensurePipeline(p); // older Reels get one with script + edit already approved
   const done = doneCount(p);
   const cur = STEP[pl.current];
-  const ask = Object.values(pl.steps).some(s => s.ask);
+  const ask = STEPS.some(s => pl.steps[s.id]?.ask);
   return `<a class="card pcard" href="#post/${encodeURIComponent(p.id)}">
     ${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
     <span class="pc-body">
       <b>${esc(p.title)}</b>
       <span class="small muted">${p.date ? esc(fmt(p.date, { month: 'short', day: 'numeric' })) : 'no date'}${p.book ? ' · ' + esc(p.book) : ''}</span>
       <span class="progress" aria-label="${done} of ${STEPS.length} steps approved"><i style="width:${(done / STEPS.length) * 100}%"></i></span>
+      ${(() => { const dn = pl.steps.edit?.data?.done || {}; return (dn['filming done'] || dn['edit done']) ? `<span class="done-tags">${dn['filming done'] ? '<i>✓ filmed</i>' : ''}${dn['edit done'] ? '<i>✓ edited</i>' : ''}</span>` : ''; })()}
       <span class="small">next: <b>${esc(cur.label)}</b>${ask ? ' · <span class="asked">waiting for claude</span>' : ''}</span>
     </span>
   </a>`;
@@ -25,7 +26,7 @@ export function render() {
   const posts = store.calendar.posts;
   const posted = posts.filter(p => p.status === 'posted').length;
   const active = posts.filter(p => p.status !== 'posted');
-  const asks = active.filter(p => p.pipeline && Object.values(p.pipeline.steps).some(s => s.ask));
+  const asks = active.filter(p => p.pipeline && STEPS.some(s => p.pipeline.steps?.[s.id]?.ask));
 
   return `
   <section class="band paper">

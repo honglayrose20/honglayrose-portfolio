@@ -13,6 +13,77 @@ function hbars(rows, unit = '') {
     <b>${unit ? r.value + unit : num(r.value)}</b></li>`).join('')}</ul>`;
 }
 
+function boostCheckHTML(b) {
+  const tone = { boost: 'good', 'already boosted': '', wait: '', maybe: '', skip: 'bad' };
+  return `<section class="band butter">
+    <div class="sec-title"><h2 class="h2">worth <span class="accent">boosting?</span></h2><span class="small muted">checked ${esc(fmt(b.date, { month: 'short', day: 'numeric' }))} · target: ${esc(b.target)}</span></div>
+    <div class="analytics-grid">
+      <div class="card an-card"><h3 class="h3">what it costs now</h3>
+        <ul class="an-list">
+          <li><span>USA (${b.costs.us.boosts} boosts)</span><b>₱${b.costs.us.perFollow} / follow</b></li>
+          <li><span>Philippines (${b.costs.ph.boosts} boosts)</span><b>₱${b.costs.ph.perFollow} / follow</b></li>
+          <li><span>UK</span><b>${esc(b.costs.uk)}</b></li>
+        </ul>
+        <p class="small muted">${esc(b.expect)}</p></div>
+      <div class="card an-card an-wide-2"><h3 class="h3">the rule</h3><p style="margin:0">${esc(b.rule)}</p></div>
+    </div>
+    <div class="card an-card" style="margin-top:16px"><h3 class="h3">your recent reels</h3>
+      <div class="an-scroll"><table class="an-table">
+        <thead><tr><th>reel</th><th>posted</th><th>verdict</th><th>why</th></tr></thead>
+        <tbody>${b.reels.map(r => `<tr class="${tone[r.verdict] ?? ''}"><td>${esc(r.title)}</td><td>${esc(r.posted)}</td><td><b>${esc(r.verdict)}</b></td><td>${esc(r.why)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </section>`;
+}
+
+const peso = n => '₱' + Math.round(n).toLocaleString('en-US');
+
+function reelsHTML(a) {
+  const list = [...a.reels].sort((x, y) => y.views - x.views);
+  const organic = a.reels.filter(r => !r.boosted);
+  const avg = Math.round(organic.reduce((t, r) => t + r.views, 0) / organic.length);
+  const best = [...organic].sort((x, y) => y.views - x.views)[0];
+  return `<section class="band paper">
+    <div class="sec-title"><h2 class="h2">every <span class="accent">reel</span></h2>
+      <span class="small muted">${a.reels.length} reels · ${organic.length} unpaid average ${num(avg)} views · best unpaid: ${esc(best.title)} (${num(best.views)})</span></div>
+    <div class="card an-card">
+      <div class="an-filter" role="group" aria-label="Filter reels">
+        <button class="btn sm on" data-rf="all">all</button><button class="btn sm" data-rf="organic">unpaid only</button><button class="btn sm" data-rf="boosted">boosted only</button>
+      </div>
+      <div class="an-scroll"><table class="an-table" data-reels>
+        <thead><tr><th>reel</th><th>posted</th><th>views</th><th>likes</th><th>comments</th><th>saves</th><th>shares</th><th>follows</th></tr></thead>
+        <tbody>${list.map(r => `<tr data-kind="${r.boosted ? 'boosted' : 'organic'}"><td>${esc(r.title)} ${r.boosted ? '<span class="tag ad">boosted</span>' : ''}<br><small class="muted">${esc(r.topic)} · ${esc(r.format)}</small></td>
+          <td>${esc(fmt(r.date, { month: 'short', day: 'numeric' }))}</td><td><b>${num(r.views)}</b></td>
+          ${['likes', 'comments', 'saves', 'shares', 'follows'].map(k => `<td>${r[k]}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <p class="small muted">Boosted reels include the paid views. Read from instagram.com on Dec 20.</p>
+    </div>
+  </section>`;
+}
+
+function adsHTML(ads) {
+  const spend = ads.reduce((t, x) => t + x.spend, 0);
+  const follows = ads.reduce((t, x) => t + x.follows, 0);
+  const rows = [...ads].sort((x, y) => (x.spend / Math.max(1, x.follows)) - (y.spend / Math.max(1, y.follows)));
+  return `<section class="band lilac">
+    <h2 class="h2">your <span class="accent">boosts</span></h2>
+    <div class="an-summary" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card stat"><strong>${peso(spend)}</strong><span>spent on ${ads.length} boosts</span></div>
+      <div class="card stat butter"><strong>${follows.toLocaleString('en-US')}</strong><span>follows Instagram credits to ads</span></div>
+      <div class="card stat"><strong>${peso(spend / follows)}</strong><span>average cost per follow</span></div>
+    </div>
+    <div class="card an-card" style="margin-top:16px">
+      <h3 class="h3">cheapest follows first</h3>
+      <div class="an-scroll"><table class="an-table">
+        <thead><tr><th>reel</th><th>started</th><th>audience</th><th>goal</th><th>spent</th><th>views</th><th>follows</th><th>per follow</th></tr></thead>
+        <tbody>${rows.map(x => { const per = x.spend / Math.max(1, x.follows); return `<tr class="${per <= 8 ? 'good' : per >= 25 ? 'bad' : ''}"><td>${esc(x.reel)}</td>
+          <td>${esc(fmt(x.start, { month: 'short', day: 'numeric' }))}</td><td>${esc(x.audience)}</td><td>${esc(x.goal)}</td><td>${peso(x.spend)}</td><td>${num(x.views)}</td><td>${x.follows}</td><td><b>${peso(per)}</b></td></tr>`; }).join('')}</tbody>
+      </table></div>
+      <p class="small muted">Green: ₱8 or less per follow. Red: ₱25 or more. Ad numbers include Facebook placements and Instagram counts ad follows its own way, so treat them as estimates.</p>
+    </div>
+  </section>`;
+}
+
 export function render() {
   const a = store.analytics;
   if (isStatic() || !a?.summary) {
@@ -52,7 +123,7 @@ export function render() {
     </div>
   </section>
 
-  <section class="band paper">
+  ${a.reels ? reelsHTML(a) : `<section class="band paper">
     <h2 class="h2">top <span class="accent">reels</span></h2>
     <div class="card an-card">
       <table class="an-table">
@@ -60,12 +131,10 @@ export function render() {
         <tbody>${reels.map((c, i) => `<tr class="${i === 0 ? 'top' : ''}"><td>${esc(c.title)}</td><td>${esc(c.age)} ago</td><td><b>${num(c.views)}</b></td>
           ${['likes', 'comments', 'reposts', 'shares'].map(k => `<td>${c[k] ?? '—'}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>
-      <p class="small muted">Ages are from the day the screenshots were taken (${esc(fmt(a.period.to, { month: 'short', day: 'numeric' }))}).</p>
     </div>
-    <details class="card an-card" style="margin-top:14px"><summary class="h3">stories and photo posts (${stories.length})</summary>
-      <ul class="an-list">${stories.map(c => `<li><span>${esc(c.title)} <small class="muted">${esc(c.age)}</small></span><b>${num(c.views)} views</b></li>`).join('')}</ul>
-    </details>
-  </section>
+  </section>`}
+  ${a.boostCheck ? boostCheckHTML(a.boostCheck) : ''}
+  ${a.ads ? adsHTML(a.ads) : ''}
 
   <section class="band butter">
     <h2 class="h2">your <span class="accent">audience</span></h2>
@@ -93,6 +162,11 @@ export function render() {
 }
 
 export async function mount(root) {
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-rf]'); if (!b) return;
+    root.querySelectorAll('[data-rf]').forEach(x => x.classList.toggle('on', x === b));
+    root.querySelectorAll('[data-reels] tbody tr').forEach(tr => { tr.hidden = b.dataset.rf !== 'all' && tr.dataset.kind !== b.dataset.rf; });
+  });
   const box = root.querySelector('[data-shots]');
   if (!box) return;
   const dir = store.analytics?.screenshots;
