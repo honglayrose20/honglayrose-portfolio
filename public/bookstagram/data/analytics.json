@@ -1,0 +1,1030 @@
+{
+  "source": "Instagram dashboard screenshots (Nov 20 – Dec 19) + reel insights read from instagram.com on Dec 20",
+  "period": {
+    "label": "last 30 days",
+    "from": "2026-11-20",
+    "to": "2026-12-19"
+  },
+  "summary": {
+    "views": 165747,
+    "viewsChange": 453.3,
+    "viewers": 98093,
+    "viewersChange": 441.7,
+    "followers": 1499,
+    "followersChange": 406.4,
+    "netFollowers": 1160,
+    "follows": 1252,
+    "unfollows": 92,
+    "profileVisits": 7800
+  },
+  "viewsByType": [
+    {
+      "type": "Reels",
+      "value": 45000,
+      "followerShare": 12
+    },
+    {
+      "type": "Stories",
+      "value": 5100
+    },
+    {
+      "type": "Posts",
+      "value": 2900
+    },
+    {
+      "type": "Live videos",
+      "value": 0
+    }
+  ],
+  "interactionsByType": [
+    {
+      "type": "Reels",
+      "value": 2600,
+      "followerShare": 33
+    },
+    {
+      "type": "Stories",
+      "value": 432
+    },
+    {
+      "type": "Posts",
+      "value": 156
+    },
+    {
+      "type": "Live videos",
+      "value": 0
+    }
+  ],
+  "content": [
+    {
+      "title": "Welcome to LET'S TALK PRYTHIAN",
+      "kind": "reel",
+      "age": "4d",
+      "views": 10000,
+      "likes": 222,
+      "comments": 3,
+      "reposts": 14,
+      "shares": 10
+    },
+    {
+      "title": "Finished ACOFAS in one sitting!",
+      "kind": "reel",
+      "age": "1d",
+      "views": 1900,
+      "likes": 46,
+      "comments": 3,
+      "reposts": 6,
+      "shares": 1
+    },
+    {
+      "title": "MAJOR ACOMAF SPOILERS!",
+      "kind": "reel",
+      "age": "5d",
+      "views": 1600,
+      "likes": 37,
+      "comments": 4,
+      "reposts": 6,
+      "shares": 3
+    },
+    {
+      "title": "ACOFAS spoilers ahead!",
+      "kind": "reel",
+      "age": "1d",
+      "views": 836,
+      "likes": 7,
+      "comments": 2,
+      "reposts": 3,
+      "shares": 0
+    },
+    {
+      "title": "If ACOTAR didn't completely co…",
+      "kind": "reel",
+      "age": "5d",
+      "views": 518
+    },
+    {
+      "title": "Follow me, and send me \"Hi\"…",
+      "kind": "reel",
+      "age": "9h",
+      "views": 175,
+      "likes": 0,
+      "comments": 0,
+      "reposts": 0,
+      "shares": 0
+    },
+    {
+      "title": "Doomsday screen",
+      "kind": "story",
+      "age": "4d",
+      "views": 108,
+      "likes": 3
+    },
+    {
+      "title": "ACOFAS cover",
+      "kind": "story",
+      "age": "1d",
+      "views": 83,
+      "likes": 5
+    },
+    {
+      "title": "80% in progress",
+      "kind": "story",
+      "age": "3d",
+      "views": 75,
+      "likes": 5
+    },
+    {
+      "title": "Reading journal",
+      "kind": "story",
+      "age": "1d",
+      "views": 68,
+      "likes": 3
+    },
+    {
+      "title": "Guess what? I've already accep…",
+      "kind": "story",
+      "age": "17h",
+      "views": 60,
+      "likes": 4
+    },
+    {
+      "title": "These are the five books I have…",
+      "kind": "story",
+      "age": "17h",
+      "views": 60,
+      "likes": 7
+    },
+    {
+      "title": "ACOMAF question",
+      "kind": "story",
+      "age": "4d",
+      "views": 51,
+      "likes": 2
+    },
+    {
+      "title": "ACOMAF question",
+      "kind": "story",
+      "age": "3d",
+      "views": 49,
+      "likes": 2
+    },
+    {
+      "title": "My Hobonichi Weeks Journal",
+      "kind": "story",
+      "age": "4d",
+      "views": 44,
+      "likes": 5
+    },
+    {
+      "title": "ACOMAF question",
+      "kind": "story",
+      "age": "5d",
+      "views": 44,
+      "likes": 2
+    },
+    {
+      "title": "Photo",
+      "kind": "story",
+      "age": "4d",
+      "views": 42,
+      "likes": 7
+    },
+    {
+      "title": "5 books left in my 12 Books Bef…",
+      "kind": "story",
+      "age": "17h",
+      "views": 1,
+      "likes": 0
+    }
+  ],
+  "audience": {
+    "gender": [
+      {
+        "label": "Women",
+        "value": 54.1
+      },
+      {
+        "label": "Men",
+        "value": 45.9
+      }
+    ],
+    "age": [
+      {
+        "label": "13-17",
+        "value": 0.6
+      },
+      {
+        "label": "18-24",
+        "value": 18.2
+      },
+      {
+        "label": "25-34",
+        "value": 45.8
+      },
+      {
+        "label": "35-44",
+        "value": 26.4
+      },
+      {
+        "label": "45-54",
+        "value": 6.5
+      },
+      {
+        "label": "55-64",
+        "value": 1.1
+      },
+      {
+        "label": "65+",
+        "value": 1.4
+      }
+    ],
+    "countries": [
+      {
+        "label": "Philippines",
+        "value": 81.2
+      },
+      {
+        "label": "United States",
+        "value": 10.4
+      },
+      {
+        "label": "India",
+        "value": 2.1
+      },
+      {
+        "label": "United Kingdom",
+        "value": 1.2
+      },
+      {
+        "label": "Australia",
+        "value": 0.7
+      }
+    ]
+  },
+  "activeTimes": {
+    "timezone": "GMT+8 (Manila)",
+    "sample": "Sunday",
+    "hours": [
+      {
+        "label": "12a",
+        "value": 67
+      },
+      {
+        "label": "3a",
+        "value": 47
+      },
+      {
+        "label": "6a",
+        "value": 68
+      },
+      {
+        "label": "9a",
+        "value": 87
+      },
+      {
+        "label": "12p",
+        "value": 89
+      },
+      {
+        "label": "3p",
+        "value": 90
+      },
+      {
+        "label": "6p",
+        "value": 100
+      },
+      {
+        "label": "9p",
+        "value": 98
+      }
+    ],
+    "best": [
+      "Thursdays, 6 PM to 9 PM",
+      "Fridays, 6 PM to 12 AM"
+    ]
+  },
+  "analysis": [
+    "Your growth is mostly paid. You ran 12 boosts (about ₱9,160). Instagram credits them with about 1,200 follows, close to all 1,252 follows this month. Your unboosted reels brought in only a handful of follows each. Instagram counts ad follows its own way, so treat this as an estimate.",
+    "Where you boost matters a lot. Philippines-targeted boosts aimed at profile visits cost about ₱3.50 to ₱6 per follow. US boosts cost ₱25 to ₱316 per follow, and boosts aimed at \"optimized mix\" or messages brought almost no follows.",
+    "Your best boost was \"Girls support girls\": 36K paid views and 205 follows for ₱892. The Nightingale \"courage\" reel got 251 follows for ₱893.",
+    "Without ads, your reels average about 1,100 views (median about 590). 70 to 95% of those views come from non-followers, so reels do reach new people. They just rarely turn them into follows on their own.",
+    "Your best unpaid reel is \"Not everything people enjoy is for show\": 4,988 views, 352 likes and 39 shares. Relatable \"reader life\" reels get shared far more than reviews.",
+    "Spoiler and reaction reels (ACOFAS, ACOMAF, ACOWAR, Love, Theoretically) average about 1,400 views unpaid. Most \"should you read it\" reels get 365 to 520. The exception led with a surprising opinion: \"I rated it 2/5 and still recommend it\" got 1,749.",
+    "The One of Us Is Lying spoiler reel got 224 saves, the most of any reel. Spoiler breakdowns are what people keep.",
+    "Duplicate uploads split views: The Wedding People (518 and 462) and the Prythian intro (11.3K and 420) were posted twice."
+  ],
+  "actions": [
+    "You post every day, so mix the load: big reels (series, spoilers, giveaway) on Thursday and Friday at 6 PM, and lighter 15-30 s reels on the other days. Batch-film light reels and use your b-roll library.",
+    "If you boost for the USA or UK, set the goal to profile visits and budget for 600 to 1,200 views per ₱900. Your 4 US boosts cost about ₱45 per follow, against ₱5 in the Philippines, and you have never tried the UK. Test the UK once with a small budget before spending more.",
+    "Boost only reels that already show strength in the first 24 hours (about 1,500+ unpaid views, or 8+ shares, or 10+ saves). With US/UK prices you cannot afford to boost reels that are not already working.",
+    "Make more relatable reader-life reels like \"Not everything people enjoy is for show\". They get shared, and shares bring new people.",
+    "Keep spoiler breakdowns for books people are reading now. They get the most saves. Turn \"should you read it\" posts into a hook with an opinion (\"I rated it 2/5 and still recommend it\" got 1,749 views).",
+    "Don't upload the same reel twice. Post once, and if it flops, re-edit the hook and post it a week later.",
+    "Your Dec 25 giveaway reel is a good one to boost in the Philippines: the 12 Books reel already got 179 follows from a boost.",
+    "Send me new numbers (or let me read them again) each month so I can compare.",
+    "To reach the USA and UK without ads, post at 9 to 11 PM Manila time. That is 8 to 10 AM in New York and 1 to 3 PM in London, and your followers are still very active at 9 PM Manila.",
+    "Use English fandom tags and book titles in your captions (#ACOTAR, #BookTok, #Romantasy, #SarahJMaas). Your caption hashtags drive reach to readers outside the Philippines."
+  ],
+  "screenshots": "Studio/analytics/account/2026-12-19",
+  "reels": [
+    {
+      "date": "2026-12-20",
+      "title": "⚠️ ACOFAS spoilers ahead! (Frozen = ACOFAS)",
+      "views": 1228,
+      "likes": 20,
+      "comments": 5,
+      "saves": 3,
+      "shares": 9,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 94.2,
+      "topic": "ACOTAR",
+      "format": "spoilers"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Finished ACOFAS in one sitting!",
+      "views": 1915,
+      "likes": 47,
+      "comments": 4,
+      "saves": 5,
+      "shares": 1,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 95.6,
+      "topic": "ACOTAR",
+      "format": "review"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "ACOWAR made me fall… (12 Books series)",
+      "views": 1290,
+      "likes": 31,
+      "comments": 8,
+      "saves": 6,
+      "shares": 1,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 93.0,
+      "topic": "ACOTAR",
+      "format": "review"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Welcome to LET'S TALK PRYTHIAN (repost)",
+      "views": 420,
+      "likes": 15,
+      "comments": 2,
+      "saves": 9,
+      "shares": 3,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 82.2,
+      "topic": "ACOTAR",
+      "format": "series"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Welcome to LET'S TALK PRYTHIAN",
+      "views": 11308,
+      "likes": 263,
+      "comments": 4,
+      "saves": 49,
+      "shares": 12,
+      "follows": 107,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "ACOTAR",
+      "format": "series"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "⚠️ MAJOR ACOMAF SPOILERS!",
+      "views": 1573,
+      "likes": 37,
+      "comments": 4,
+      "saves": 9,
+      "shares": 3,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 92.9,
+      "topic": "ACOTAR",
+      "format": "spoilers"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "If ACOTAR didn't completely convince you, give ACOMAF a chance",
+      "views": 520,
+      "likes": 12,
+      "comments": 2,
+      "saves": 2,
+      "shares": 1,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 76.5,
+      "topic": "ACOTAR",
+      "format": "who-should-read"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "ACOTAR walked so ACOMAF could RUN",
+      "views": 2295,
+      "likes": 114,
+      "comments": 7,
+      "saves": 11,
+      "shares": 1,
+      "follows": 36,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "ACOTAR",
+      "format": "opinion"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Not everything people enjoy is for show",
+      "views": 4988,
+      "likes": 352,
+      "comments": 6,
+      "saves": 19,
+      "shares": 39,
+      "follows": 1,
+      "boosted": false,
+      "nonFollowerPct": 91.8,
+      "topic": "reader life",
+      "format": "relatable"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Not everything people enjoy is for show (2nd cut)",
+      "views": 2640,
+      "likes": 170,
+      "comments": 5,
+      "saves": 5,
+      "shares": 2,
+      "follows": 4,
+      "boosted": false,
+      "nonFollowerPct": 89.7,
+      "topic": "reader life",
+      "format": "relatable"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Five months after ACOTAR, still picturing Rhysand's face",
+      "views": 911,
+      "likes": 29,
+      "comments": 2,
+      "saves": 5,
+      "shares": 1,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 90.0,
+      "topic": "ACOTAR",
+      "format": "opinion"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Loved Paedyn in Powerless? You'd get along with Feyre",
+      "views": 365,
+      "likes": 12,
+      "comments": 2,
+      "saves": 1,
+      "shares": 3,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 70.6,
+      "topic": "ACOTAR",
+      "format": "who-should-read"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Gave ACOTAR 5 stars, waited five months for book two",
+      "views": 514,
+      "likes": 23,
+      "comments": 2,
+      "saves": 3,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 79.5,
+      "topic": "ACOTAR",
+      "format": "review"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "🚨 SPOILER ALERT: Love, Theoretically!",
+      "views": 1134,
+      "likes": 40,
+      "comments": 2,
+      "saves": 10,
+      "shares": 0,
+      "follows": 1,
+      "boosted": false,
+      "nonFollowerPct": 90.6,
+      "topic": "Love, Theoretically",
+      "format": "spoilers"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Adam Carlsen vs. Jack Smith: which Ali Hazelwood book wins?",
+      "views": 478,
+      "likes": 18,
+      "comments": 2,
+      "saves": 1,
+      "shares": 1,
+      "follows": 1,
+      "boosted": false,
+      "nonFollowerPct": 69.1,
+      "topic": "Love, Theoretically",
+      "format": "comparison"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Love, Theoretically: did it live up to the hype?",
+      "views": 11537,
+      "likes": 205,
+      "comments": 5,
+      "saves": 34,
+      "shares": 5,
+      "follows": 130,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "Love, Theoretically",
+      "format": "review"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "BOOX Go 7 vs. Kindle: which is worth it?",
+      "views": 4080,
+      "likes": 120,
+      "comments": 12,
+      "saves": 25,
+      "shares": 5,
+      "follows": 6,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "gear",
+      "format": "comparison"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Surviving the war doesn't always mean a happy ending",
+      "views": 536,
+      "likes": 20,
+      "comments": 5,
+      "saves": 2,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 72.7,
+      "topic": "The Nightingale",
+      "format": "opinion"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "🚨 SPOILER ALERT 🚨 (One of Us Is Lying ending)",
+      "views": 21418,
+      "likes": 268,
+      "comments": 12,
+      "saves": 224,
+      "shares": 25,
+      "follows": 46,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "One of Us Is Lying",
+      "format": "spoilers"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Would I recommend a book I rated 2/5? Surprisingly, yes!",
+      "views": 1749,
+      "likes": 53,
+      "comments": 5,
+      "saves": 10,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 90.4,
+      "topic": "One of Us Is Lying",
+      "format": "who-should-read"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Two days of reading just to say \"That's it?\"",
+      "views": 14389,
+      "likes": 287,
+      "comments": 20,
+      "saves": 45,
+      "shares": 6,
+      "follows": 205,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "One of Us Is Lying",
+      "format": "review"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Two sisters. Two different battles.",
+      "views": 850,
+      "likes": 25,
+      "comments": 1,
+      "saves": 5,
+      "shares": 3,
+      "follows": 1,
+      "boosted": false,
+      "nonFollowerPct": 85.3,
+      "topic": "The Nightingale",
+      "format": "opinion"
+    },
+    {
+      "date": "2026-11-28",
+      "title": "A beautiful reminder that courage comes in many forms",
+      "views": 6793,
+      "likes": 205,
+      "comments": 12,
+      "saves": 55,
+      "shares": 11,
+      "follows": 112,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "The Nightingale",
+      "format": "review"
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Should you add The Wedding People to your TBR?",
+      "views": 436,
+      "likes": 11,
+      "comments": 1,
+      "saves": 2,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 73.3,
+      "topic": "The Wedding People",
+      "format": "who-should-read"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Not every 3-star read is forgettable",
+      "views": 433,
+      "likes": 17,
+      "comments": 1,
+      "saves": 1,
+      "shares": 0,
+      "follows": 1,
+      "boosted": false,
+      "nonFollowerPct": 75.1,
+      "topic": "The Wedding People",
+      "format": "lessons"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "🎄 12 BOOKS BEFORE CHRISTMAS: READ IT OR LOSE IT!",
+      "views": 15047,
+      "likes": 559,
+      "comments": 45,
+      "saves": 71,
+      "shares": 14,
+      "follows": 179,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "12 Books",
+      "format": "challenge"
+    },
+    {
+      "date": "2026-11-23",
+      "title": "THE WEDDING PEOPLE by Alison Espach",
+      "views": 518,
+      "likes": 17,
+      "comments": 0,
+      "saves": 1,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 75.2,
+      "topic": "The Wedding People",
+      "format": "review"
+    },
+    {
+      "date": "2026-11-23",
+      "title": "THE WEDDING PEOPLE by Alison Espach (2nd upload)",
+      "views": 462,
+      "likes": 18,
+      "comments": 1,
+      "saves": 2,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 75.5,
+      "topic": "The Wedding People",
+      "format": "review"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Girls support girls",
+      "views": 39114,
+      "likes": 648,
+      "comments": 78,
+      "saves": 16,
+      "shares": 8,
+      "follows": 272,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "reader life",
+      "format": "relatable"
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Want to start reading but don't know where to begin?",
+      "views": 1236,
+      "likes": 60,
+      "comments": 4,
+      "saves": 13,
+      "shares": 6,
+      "follows": 19,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "reader life",
+      "format": "tips"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Reading isn't a race, and your TBR isn't a deadline",
+      "views": 591,
+      "likes": 35,
+      "comments": 2,
+      "saves": 5,
+      "shares": 2,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 75.6,
+      "topic": "reader life",
+      "format": "relatable"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "My 2027 journal ecosystem is ready",
+      "views": 592,
+      "likes": 32,
+      "comments": 4,
+      "saves": 3,
+      "shares": 1,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 78.0,
+      "topic": "journal",
+      "format": "other"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "E-reader or physical books?",
+      "views": 671,
+      "likes": 31,
+      "comments": 6,
+      "saves": 2,
+      "shares": 0,
+      "follows": 0,
+      "boosted": false,
+      "nonFollowerPct": 84.7,
+      "topic": "gear",
+      "format": "opinion"
+    },
+    {
+      "date": "2026-11-13",
+      "title": "If I could erase ONE book from my memory…",
+      "views": 1629,
+      "likes": 30,
+      "comments": 7,
+      "saves": 3,
+      "shares": 1,
+      "follows": 2,
+      "boosted": true,
+      "nonFollowerPct": null,
+      "topic": "reader life",
+      "format": "opinion"
+    }
+  ],
+  "ads": [
+    {
+      "reel": "Welcome to LET'S TALK PRYTHIAN",
+      "start": "2026-12-16",
+      "audience": "Manila",
+      "goal": "profile visits",
+      "spend": 792.19,
+      "budget": 900,
+      "views": 9564,
+      "reach": 7702,
+      "profileVisits": 446,
+      "follows": 97,
+      "status": "running (13 h left on Dec 20)"
+    },
+    {
+      "reel": "ACOTAR walked so ACOMAF could RUN",
+      "start": "2026-12-13",
+      "audience": "USA",
+      "goal": "profile visits",
+      "spend": 880.9,
+      "budget": 900,
+      "views": 599,
+      "reach": 556,
+      "profileVisits": 54,
+      "follows": 35,
+      "status": "completed"
+    },
+    {
+      "reel": "SPOILER ALERT (One of Us Is Lying), 2nd boost",
+      "start": "2026-12-10",
+      "audience": "USA",
+      "goal": "optimized mix",
+      "spend": 772.24,
+      "budget": 900,
+      "views": 1034,
+      "reach": 943,
+      "profileVisits": 84,
+      "follows": 12,
+      "status": "completed"
+    },
+    {
+      "reel": "Love, Theoretically: did it live up to the hype?",
+      "start": "2026-12-06",
+      "audience": "Philippines (chosen)",
+      "goal": "profile visits",
+      "spend": 831.92,
+      "budget": 840,
+      "views": 10652,
+      "reach": 8365,
+      "profileVisits": 407,
+      "follows": 143,
+      "status": "completed"
+    },
+    {
+      "reel": "BOOX Go 7 vs. Kindle",
+      "start": "2026-12-04",
+      "audience": "Philippines (chosen)",
+      "goal": "messages",
+      "spend": 265.13,
+      "budget": 646,
+      "views": 2084,
+      "reach": 1560,
+      "profileVisits": 16,
+      "follows": 4,
+      "status": "completed"
+    },
+    {
+      "reel": "SPOILER ALERT (One of Us Is Lying)",
+      "start": "2026-12-03",
+      "audience": "Philippines (chosen)",
+      "goal": "optimized mix",
+      "spend": 665.27,
+      "budget": 900,
+      "views": 18168,
+      "reach": 15415,
+      "profileVisits": 748,
+      "follows": 23,
+      "status": "completed"
+    },
+    {
+      "reel": "Two days of reading just to say \"That's it?\"",
+      "start": "2026-11-30",
+      "audience": "Philippines (chosen)",
+      "goal": "profile visits",
+      "spend": 884.62,
+      "budget": 900,
+      "views": 13127,
+      "reach": 10574,
+      "profileVisits": 486,
+      "follows": 218,
+      "status": "completed"
+    },
+    {
+      "reel": "Courage comes in many forms (The Nightingale)",
+      "start": "2026-11-28",
+      "audience": "Philippines (chosen)",
+      "goal": "profile visits",
+      "spend": 893.35,
+      "budget": 900,
+      "views": 7891,
+      "reach": 6569,
+      "profileVisits": 254,
+      "follows": 251,
+      "status": "completed"
+    },
+    {
+      "reel": "12 BOOKS BEFORE CHRISTMAS",
+      "start": "2026-11-25",
+      "audience": "Philippines (chosen)",
+      "goal": "profile visits",
+      "spend": 891.64,
+      "budget": 900,
+      "views": 14275,
+      "reach": 11364,
+      "profileVisits": 623,
+      "follows": 189,
+      "status": "completed"
+    },
+    {
+      "reel": "Girls support girls",
+      "start": "2026-11-20",
+      "audience": "Philippines (chosen)",
+      "goal": "profile visits",
+      "spend": 892.35,
+      "budget": 900,
+      "views": 36452,
+      "reach": 28928,
+      "profileVisits": 2893,
+      "follows": 205,
+      "status": "completed"
+    },
+    {
+      "reel": "Want to start reading?",
+      "start": "2026-11-19",
+      "audience": "USA",
+      "goal": "profile visits",
+      "spend": 758.12,
+      "budget": 768,
+      "views": 556,
+      "reach": 489,
+      "profileVisits": 31,
+      "follows": 19,
+      "status": "completed"
+    },
+    {
+      "reel": "If I could erase ONE book…",
+      "start": "2026-11-13",
+      "audience": "USA",
+      "goal": "profile visits",
+      "spend": 631.51,
+      "budget": 675,
+      "views": 1212,
+      "reach": 1058,
+      "profileVisits": 108,
+      "follows": 2,
+      "status": "completed"
+    }
+  ],
+  "liveFollowers": {
+    "value": 1523,
+    "on": "2026-12-21"
+  },
+  "audienceGoal": {
+    "target": "USA + UK",
+    "note": "Rose wants mainly US and UK followers (Dec 20). Today 81% of followers are in the Philippines, 10% US, 1% UK."
+  },
+  "boostCheck": {
+    "date": "2026-12-21",
+    "target": "USA + UK",
+    "costs": {
+      "us": {
+        "boosts": 4,
+        "spent": 3043,
+        "views": 3401,
+        "follows": 68,
+        "perView": 0.89,
+        "perFollow": 44.7
+      },
+      "ph": {
+        "boosts": 8,
+        "spent": 6116,
+        "views": 112213,
+        "follows": 1130,
+        "perView": 0.05,
+        "perFollow": 5.4
+      },
+      "uk": "never tested"
+    },
+    "rule": "Decide in the first 24 hours. Worth a boost if the reel has about 1,500+ unpaid views, or 8+ shares or 10+ saves, and the topic is one US/UK readers search for (ACOTAR, big romance and thriller titles). These cut-offs come from your 34 reels. They are a rule of thumb, not proven.",
+    "expect": "At US rates, ₱900 buys roughly 600 to 1,200 views and 15 to 35 follows. In the Philippines the same ₱900 buys 8,000 to 14,000 views. US/UK followers cost about 8 times more each.",
+    "reels": [
+      {
+        "title": "⚠️ ACOFAS spoilers ahead! (Frozen = ACOFAS)",
+        "posted": "Dec 20",
+        "verdict": "skip",
+        "why": "1,228 views after 23 hours (only 85 more since the 7-hour check), 9 shares, 3 saves, 0 follows. It stopped growing well short of 2,000, so a boost would be paying to push a reel that has lost momentum."
+      },
+      {
+        "title": "Finished ACOFAS in one sitting!",
+        "posted": "Dec 19",
+        "verdict": "skip",
+        "why": "1,915 views, only 13 more than yesterday. Its unpaid push is over."
+      },
+      {
+        "title": "ACOWAR made me fall… (12 Books series)",
+        "posted": "Dec 18",
+        "verdict": "skip",
+        "why": "1,290 views, 6 saves, 1 share. Not strong enough to pay for."
+      },
+      {
+        "title": "Welcome to LET'S TALK PRYTHIAN",
+        "posted": "Dec 16",
+        "verdict": "already boosted",
+        "why": "Running in the Philippines now (97 follows so far). Leave it."
+      },
+      {
+        "title": "Follow me, and send me \"Hi\"",
+        "posted": "Dec 20",
+        "verdict": "skip",
+        "why": "175 views and no likes or comments. Do not boost."
+      }
+    ]
+  }
+}
